@@ -1,0 +1,73 @@
+{
+  "id": "20260504_162859",
+  "timestamp": "2026-05-04T16:28:59.361837",
+  "query": "ai in tech",
+  "summary": " However, it is worth noting that some of the results may be outdated or not directly relevant to the current topic.\n\n**Executive Summary:**\n\nAI is being used in various sectors, including chemistry, ...",
+  "duration": 11.106074333190918,
+  "rating": 0,
+  "executive_summary": " However, it is worth noting that some of the results may be outdated or not directly relevant to the current topic.\n\n**Executive Summary:**\n\nAI is being used in various sectors, including chemistry, tech, and finance. There are several events and conferences related to AI and tech taking place in London and Singapore. The AI chip market is growing, with a shift from general-purpose GPUs to specialized AI chips. Project Alpha is a decentralized data mesh for real-time analytics.\n\n**Implications:**\n\n* AI is becoming increasingly important in various sectors, including chemistry, tech, and finance.\n* The AI chip market is growing, with a shift from general-purpose GPUs to specialized AI chips.\n* Project Alpha is a decentralized data mesh for real-time analytics, which could have implications for data management and analytics.\n\n**Trends:**\n\n* Shift from general-purpose GPUs to specialized AI chips.\n* Increased investment in liquid cooling solutions for data centers.\n* Growing importance of AI in various sectors.\n\n**Recommendations:**\n\n* Further research on the impact of AI on jobs and the economy.\n* Investigation into the potential applications of Project Alpha.\n* Monitoring of the AI chip market and its trends.",
+  "key_findings": [
+    {
+      "title": "Key Finding",
+      "description": " However, it is worth noting that some of the results may be outdated or not directly relevant to the current topic.\n\n**Executive Summary:**\n\nAI is being used in various sectors, including chemistry, tech, and finance. There are several events and conferences related to AI and tech taking place in London and Singapore. The AI chip market is growing, with a shift from general-purpose GPUs to specialized AI chips. Project Alpha is a decentralized data mesh for real-time analytics.\n\n**Implications:",
+      "supporting_sources": [
+        "https://en.wikipedia.org/wiki/AI_in_chemistry",
+        "https://grokipedia.com/page/Tech_and_AI_Networking_Events_in_London_FebruaryMay_2026",
+        "https://theconversation.com/ai-has-social-consequences-but-who-pays-the-price-tech-companies-problem-with-ethical-debt-203375"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "title": "AI in chemistry",
+      "source_url": "https://en.wikipedia.org/wiki/AI_in_chemistry",
+      "snippet": ""
+    },
+    {
+      "title": "Tech and AI Networking Events in London (February\u2013May 2026)",
+      "source_url": "https://grokipedia.com/page/Tech_and_AI_Networking_Events_in_London_FebruaryMay_2026",
+      "snippet": ""
+    },
+    {
+      "title": "AI has social consequences, but who pays the price? Tech",
+      "source_url": "https://theconversation.com/ai-has-social-consequences-but-who-pays-the-price-tech-companies-problem-with-ethical-debt-203375",
+      "snippet": ""
+    },
+    {
+      "title": "Tech & AI LIVE Singapore 2025 | Technology Magazine",
+      "source_url": "https://technologymagazine.com/events/tech-and-ai-live/tech-ai-live-singapore-2025",
+      "snippet": ""
+    },
+    {
+      "title": "AI Killed My Job: Tech workers - by Brian Merchant",
+      "source_url": "https://www.bloodinthemachine.com/p/how-ai-is-killing-jobs-in-the-tech-f39",
+      "snippet": ""
+    },
+    {
+      "title": "Big Tech keeps spending billions on AI. There\u2019s no end in",
+      "source_url": "https://www.washingtonpost.com/technology/2024/04/25/microsoft-google-ai-investment-profit-facebook-meta/",
+      "snippet": ""
+    },
+    {
+      "title": "M.Tech in Artificial Intelligence and Machine Learning- IIT",
+      "source_url": "https://intellipaat.com/m-tech-data-science-artificial-intelligence-iit-jammu/",
+      "snippet": ""
+    },
+    {
+      "title": "Tech - AI Smasher",
+      "source_url": "https://aismasher.com/tech/",
+      "snippet": ""
+    },
+    {
+      "title": "Major AI Roles in Tech: The Careers Powering Innovation -",
+      "source_url": "https://digitaldigest.com/major-ai-roles-in-tech-the-careers-powering-innovation/",
+      "snippet": ""
+    },
+    {
+      "title": "Artificial intelligence - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Artificial_intelligence",
+      "snippet": ""
+    }
+  ],
+  "quality_score": 0.9
+}

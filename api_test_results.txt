@@ -1,0 +1,19 @@
+﻿{
+    "final_answer":  "This is a mock response for Lab 8 verification. The API layer is correctly implemented and communicating with the agent orchestration layer.",
+    "current_status":  "completed",
+    "thread_id":  "test-session-123",
+    "sources":  [
+                    {
+                        "title":  "Lab 8 Docs",
+                        "url":  "http://localhost/lab8"
+                    }
+                ],
+    "metadata":  {
+                     "status":  "mocked"
+                 },
+    "usage":  {
+                  "latency_seconds":  0.1,
+                  "security_flag":  false,
+                  "tokens_estimate":  42
+              }
+}

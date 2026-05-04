@@ -1,0 +1,128 @@
+version: '3.8'
+
+services:
+  research-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: autonomous-research-agent
+    ports:
+      - "8503:8503"  # Streamlit
+      - "8000:8000"  # FastAPI
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - STREAMLIT_SERVER_PORT=8503
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - ./research_history:/app/research_history
+      - ./knowledge_base:/app/knowledge_base
+      - ./api_cache:/app/api_cache
+      - ./api_monitoring:/app/api_monitoring
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8503/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - research-network
+    depends_on:
+      - chromadb
+
+  # Vector Database (Lab 9 Task 3)
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: research-agent-chroma
+    ports:
+      - "8001:8000"
+    volumes:
+      - chromadb-data:/chroma/data
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+    restart: unless-stopped
+    networks:
+      - research-network
+
+  # Optional: Redis for caching (production)
+  redis:
+    image: redis:7-alpine
+    container_name: research-agent-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - research-network
+    command: redis-server --appendonly yes
+
+  # Optional: PostgreSQL for production data storage
+  postgres:
+    image: postgres:15-alpine
+    container_name: research-agent-db
+    environment:
+      - POSTGRES_DB=research_agent
+      - POSTGRES_USER=${POSTGRES_USER:-research_user}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - research-network
+
+  # Monitoring: Prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: research-agent-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    restart: unless-stopped
+    networks:
+      - research-network
+
+  # Monitoring: Grafana
+  grafana:
+    image: grafana/grafana:latest
+    container_name: research-agent-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+    restart: unless-stopped
+    networks:
+      - research-network
+    depends_on:
+      - prometheus
+
+networks:
+  research-network:
+    driver: bridge
+
+volumes:
+  chromadb-data:
+  redis-data:
+  postgres-data:
+  prometheus-data:
+  grafana-data:
+
+
+
+
+

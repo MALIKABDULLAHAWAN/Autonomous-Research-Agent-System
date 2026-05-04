@@ -1,0 +1,106 @@
+{
+  "timestamp": "2026-05-05T02:10:12.908111",
+  "summary": {
+    "total_tests": 5,
+    "successful_tests": 0,
+    "success_rate": 0.0,
+    "tool_accuracy": 0.0
+  },
+  "ragas_scores": {},
+  "category_stats": {
+    "web_search_tool": {
+      "total": 2,
+      "success": 0
+    },
+    "rag_retrieval": {
+      "total": 2,
+      "success": 0
+    },
+    "multi_agent_workflow": {
+      "total": 1,
+      "success": 0
+    }
+  },
+  "results": [
+    {
+      "test_id": "TC001",
+      "query": "What are the latest developments in quantum computing in 2026?",
+      "response": "",
+      "contexts": [],
+      "tool_calls": [],
+      "expected_tools": [
+        "web_search",
+        "content_extract"
+      ],
+      "ground_truth": "The response should include recent quantum computing breakthroughs, research papers, and technological advancements from 2026. It should cite specific sources from web searches and mention key players like IBM, Google, or academic institutions.",
+      "category": "web_search_tool",
+      "complexity": "medium",
+      "success": "False",
+      "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+    },
+    {
+      "test_id": "TC002",
+      "query": "What information do we have stored about machine learning algorithms?",
+      "response": "",
+      "contexts": [],
+      "tool_calls": [],
+      "expected_tools": [
+        "rag_retrieve"
+      ],
+      "ground_truth": "The response should retrieve relevant information from the vector database about machine learning algorithms, including any previously stored research, definitions, or applications. It should use the rag_retrieve tool.",
+      "category": "rag_retrieval",
+      "complexity": "low",
+      "success": "False",
+      "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+    },
+    {
+      "test_id": "TC003",
+      "query": "Conduct a comprehensive research on artificial intelligence ethics frameworks",
+      "response": "",
+      "contexts": [],
+      "tool_calls": [],
+      "expected_tools": [
+        "web_search",
+        "content_extract",
+        "rag_retrieve",
+        "synthesize_research"
+      ],
+      "ground_truth": "The response should demonstrate multi-agent collaboration: Planner creates strategy, Collector gathers sources, Analyzer extracts insights, and QA validates findings. Final output should include ethical principles, frameworks, and real-world applications.",
+      "category": "multi_agent_workflow",
+      "complexity": "high",
+      "success": "False",
+      "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+    },
+    {
+      "test_id": "TC004",
+      "query": "Find recent research papers on neural network architectures",
+      "response": "",
+      "contexts": [],
+      "tool_calls": [],
+      "expected_tools": [
+        "web_search",
+        "content_extract"
+      ],
+      "ground_truth": "The response should list recent research papers with titles, authors, and publication venues. It should use web_search to find academic sources and extract relevant information.",
+      "category": "web_search_tool",
+      "complexity": "medium",
+      "success": "False",
+      "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+    },
+    {
+      "test_id": "TC005",
+      "query": "Retrieve stored information about natural language processing techniques",
+      "response": "",
+      "contexts": [],
+      "tool_calls": [],
+      "expected_tools": [
+        "rag_retrieve"
+      ],
+      "ground_truth": "The response should access the vector database and return relevant chunks about NLP techniques, including any previously stored research or documentation.",
+      "category": "rag_retrieval",
+      "complexity": "low",
+      "success": "False",
+      "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+    }
+  ]
+}

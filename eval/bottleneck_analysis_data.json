@@ -1,0 +1,174 @@
+{
+  "timestamp": "2026-05-05T02:10:12.910485",
+  "traces": [
+    {
+      "trace_id": "eval_TC001_20260505_021012",
+      "query": "What are the latest developments in quantum computing in 2026?",
+      "start_time": 1777929012.2315779,
+      "nodes": [
+        {
+          "node": "error_handler",
+          "duration_ms": 100.0,
+          "status": "failed",
+          "metadata": {
+            "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+          },
+          "timestamp": 1777929012.5318017
+        }
+      ],
+      "total_duration": 0.30022597312927246,
+      "status": "failed",
+      "end_time": 1777929012.5318038
+    },
+    {
+      "trace_id": "eval_TC002_20260505_021012",
+      "query": "What information do we have stored about machine learning algorithms?",
+      "start_time": 1777929012.5318651,
+      "nodes": [
+        {
+          "node": "error_handler",
+          "duration_ms": 100.0,
+          "status": "failed",
+          "metadata": {
+            "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+          },
+          "timestamp": 1777929012.6186855
+        }
+      ],
+      "total_duration": 0.0868217945098877,
+      "status": "failed",
+      "end_time": 1777929012.618687
+    },
+    {
+      "trace_id": "eval_TC003_20260505_021012",
+      "query": "Conduct a comprehensive research on artificial intelligence ethics frameworks",
+      "start_time": 1777929012.6187382,
+      "nodes": [
+        {
+          "node": "error_handler",
+          "duration_ms": 100.0,
+          "status": "failed",
+          "metadata": {
+            "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+          },
+          "timestamp": 1777929012.7129488
+        }
+      ],
+      "total_duration": 0.09421300888061523,
+      "status": "failed",
+      "end_time": 1777929012.7129512
+    },
+    {
+      "trace_id": "eval_TC004_20260505_021012",
+      "query": "Find recent research papers on neural network architectures",
+      "start_time": 1777929012.7131379,
+      "nodes": [
+        {
+          "node": "error_handler",
+          "duration_ms": 100.0,
+          "status": "failed",
+          "metadata": {
+            "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+          },
+          "timestamp": 1777929012.81277
+        }
+      ],
+      "total_duration": 0.09963345527648926,
+      "status": "failed",
+      "end_time": 1777929012.8127713
+    },
+    {
+      "trace_id": "eval_TC005_20260505_021012",
+      "query": "Retrieve stored information about natural language processing techniques",
+      "start_time": 1777929012.8128576,
+      "nodes": [
+        {
+          "node": "error_handler",
+          "duration_ms": 100.0,
+          "status": "failed",
+          "metadata": {
+            "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+          },
+          "timestamp": 1777929012.9070725
+        }
+      ],
+      "total_duration": 0.09421586990356445,
+      "status": "failed",
+      "end_time": 1777929012.9070735
+    }
+  ],
+  "bottlenecks": [
+    {
+      "trace_id": "eval_TC001_20260505_021012",
+      "query": "What are the latest developments in quantum computing in 2026?",
+      "slowest_node": "error_handler",
+      "duration_ms": 100.0,
+      "total_duration_ms": 300.22597312927246,
+      "percentage": 33.30824410616253
+    },
+    {
+      "trace_id": "eval_TC002_20260505_021012",
+      "query": "What information do we have stored about machine learning algorithms?",
+      "slowest_node": "error_handler",
+      "duration_ms": 100.0,
+      "total_duration_ms": 86.8217945098877,
+      "percentage": 115.17845324955995
+    },
+    {
+      "trace_id": "eval_TC003_20260505_021012",
+      "query": "Conduct a comprehensive research on artificial intelligence ethics frameworks",
+      "slowest_node": "error_handler",
+      "duration_ms": 100.0,
+      "total_duration_ms": 94.21300888061523,
+      "percentage": 106.14245441064081
+    },
+    {
+      "trace_id": "eval_TC004_20260505_021012",
+      "query": "Find recent research papers on neural network architectures",
+      "slowest_node": "error_handler",
+      "duration_ms": 100.0,
+      "total_duration_ms": 99.63345527648926,
+      "percentage": 100.36789321668465
+    },
+    {
+      "trace_id": "eval_TC005_20260505_021012",
+      "query": "Retrieve stored information about natural language processing techniques",
+      "slowest_node": "error_handler",
+      "duration_ms": 100.0,
+      "total_duration_ms": 94.21586990356445,
+      "percentage": 106.1392312169446
+    }
+  ],
+  "failures": [
+    {
+      "trace_id": "eval_TC001_20260505_021012",
+      "query": "What are the latest developments in quantum computing in 2026?",
+      "failed_node": "error_handler",
+      "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+    },
+    {
+      "trace_id": "eval_TC002_20260505_021012",
+      "query": "What information do we have stored about machine learning algorithms?",
+      "failed_node": "error_handler",
+      "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+    },
+    {
+      "trace_id": "eval_TC003_20260505_021012",
+      "query": "Conduct a comprehensive research on artificial intelligence ethics frameworks",
+      "failed_node": "error_handler",
+      "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+    },
+    {
+      "trace_id": "eval_TC004_20260505_021012",
+      "query": "Find recent research papers on neural network architectures",
+      "failed_node": "error_handler",
+      "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+    },
+    {
+      "trace_id": "eval_TC005_20260505_021012",
+      "query": "Retrieve stored information about natural language processing techniques",
+      "failed_node": "error_handler",
+      "error": "Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}"
+    }
+  ]
+}

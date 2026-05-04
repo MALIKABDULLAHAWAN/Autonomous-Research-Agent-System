@@ -1,0 +1,48 @@
+{
+  "id": "20260503_152913",
+  "timestamp": "2026-05-03T15:29:13.138496",
+  "query": "ai in gaming",
+  "summary": "The use of AI in gaming has led to the creation of realistic characters, adaptive gameplay, and immersive experiences. AI-enhanced thermal management in gaming laptops refers to the integration of art...",
+  "duration": 14.689618349075317,
+  "rating": 0,
+  "executive_summary": "The use of AI in gaming has led to the creation of realistic characters, adaptive gameplay, and immersive experiences. AI-enhanced thermal management in gaming laptops refers to the integration of artificial intelligence and machine learning algorithms to optimize cooling, power distribution, and heat dissipation in high-performance portable gaming systems. The term CPU in video games refers to the AI that control a NPC that could be a playable character in some other situations. Game AI does not mean a realization of an artificial person corresponding to an NPC in the manner of the Turing test or an artificial general intelligence.",
+  "key_findings": [
+    {
+      "title": "Key Finding",
+      "description": "The use of AI in gaming has led to the creation of realistic characters, adaptive gameplay, and immersive experiences. AI-enhanced thermal management in gaming laptops refers to the integration of artificial intelligence and machine learning algorithms to optimize cooling, power distribution, and heat dissipation in high-performance portable gaming systems. The term CPU in video games refers to the AI that control a NPC that could be a playable character in some other situations. Game AI does no",
+      "supporting_sources": [
+        "https://en.wikipedia.org/wiki/AI_in_gaming",
+        "https://www.globant.com/tech-terms/ai-in-gaming",
+        "https://grokipedia.com/page/AI-Enhanced_Thermal_Management_in_Gaming_Laptops"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "title": "AI in gaming",
+      "source_url": "https://en.wikipedia.org/wiki/AI_in_gaming",
+      "snippet": ""
+    },
+    {
+      "title": "What is AI in Gaming? | Globant Tech Terms",
+      "source_url": "https://www.globant.com/tech-terms/ai-in-gaming",
+      "snippet": ""
+    },
+    {
+      "title": "AI-Enhanced Thermal Management in Gaming Laptops",
+      "source_url": "https://grokipedia.com/page/AI-Enhanced_Thermal_Management_in_Gaming_Laptops",
+      "snippet": ""
+    },
+    {
+      "title": "Artificial intelligence in video games - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Artificial_intelligence_in_video_games",
+      "snippet": ""
+    },
+    {
+      "title": "Razer AI \u2013 The Future of Gaming",
+      "source_url": "https://www.razer.ai/",
+      "snippet": ""
+    }
+  ],
+  "quality_score": 0.9
+}

@@ -1,0 +1,214 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+research_agent_env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Sensitive data
+*.key
+*.pem
+*.p12
+*.crt
+*.cert
+*.cer
+*.pfx
+*_rsa
+*_dsa
+*_ed25519
+*_ecdsa
+*.secret
+*.p7b
+*.p7c
+*.p7s
+*.p8
+*.der
+*.crl
+*.srl
+*.csr
+*.p7a
+*.p7r
+*.p7m
+*.p8e
+*.p8k
+*.p8m
+*.p8p
+*.p8s
+*.p8t
+*.p8x
+*.p8y
+*.p8z
+*.p8a
+*.p8b
+*.p8c
+*.p8d
+*.p8f
+*.p8g
+*.p8h
+*.p8i
+*.p8j
+*.p8k
+*.p8l
+*.p8m
+*.p8n
+*.p8o
+*.p8p
+*.p8q
+*.p8r
+*.p8s
+*.p8t
+*.p8u
+*.p8v
+*.p8w
+*.p8x
+*.p8y
+*.p8z
+
+# Local development
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+
+# Local development
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Project specific
+research_output/
+api_cache/
+api_logs/
+api_monitoring/
+production_cache/
+production_logs/
+production_monitoring/
+
+
+# Cache and logs
+api_cache/
+api_logs/
+api_monitoring/
+production_cache/
+production_logs/
+production_monitoring/
+research_output/
+*.log
+
+# Evaluation outputs
+eval_outputs/
+eval_outputs_quick/
+eval_matrix_outputs/
+
+# Database files
+*.db
+*.sqlite3
+knowledge_base/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Documentation
+docs/_build/

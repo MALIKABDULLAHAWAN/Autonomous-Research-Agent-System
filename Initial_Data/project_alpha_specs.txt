@@ -1,0 +1,21 @@
+Project Alpha: Technical Requirements
+Version: 1.2
+Department: Engineering
+Confidential: Yes
+
+1. Introduction
+Project Alpha aims to build a decentralized data mesh for real-time analytics.
+
+2. Hardware Requirements
+- Minimum 64GB RAM per node.
+- NVMe storage with 10Gbps throughput.
+- Support for RDMA over Converged Ethernet (RoCE).
+
+3. Software Stack
+- Kubernetes for orchestration.
+- Apache Iceberg for table format.
+- Trino for query engine.
+
+4. Security
+- Mutual TLS (mTLS) for all service-to-service communication.
+- Role-Based Access Control (RBAC) via Open Policy Agent (OPA).

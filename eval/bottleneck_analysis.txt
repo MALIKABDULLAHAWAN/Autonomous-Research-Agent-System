@@ -1,0 +1,131 @@
+# Bottleneck Analysis Report
+
+**Generated**: 2026-05-05 02:10:12  
+**Total Traces**: 5  
+**LangSmith Enabled**: True
+
+---
+
+## Performance Summary
+
+### Average Node Execution Times
+
+| Node | Avg Duration (ms) | Executions |
+|------|-------------------|------------|
+| error_handler | 100.00 | 5 |
+
+---
+
+## Identified Bottlenecks
+
+
+### Bottleneck 1
+- **Query**: What are the latest developments in quantum computing in 2026?...
+- **Slowest Node**: error_handler
+- **Duration**: 100.00ms
+- **Percentage of Total**: 33.3%
+
+### Bottleneck 2
+- **Query**: What information do we have stored about machine learning algorithms?...
+- **Slowest Node**: error_handler
+- **Duration**: 100.00ms
+- **Percentage of Total**: 115.2%
+
+### Bottleneck 3
+- **Query**: Conduct a comprehensive research on artificial intelligence ethics frameworks...
+- **Slowest Node**: error_handler
+- **Duration**: 100.00ms
+- **Percentage of Total**: 106.1%
+
+### Bottleneck 4
+- **Query**: Find recent research papers on neural network architectures...
+- **Slowest Node**: error_handler
+- **Duration**: 100.00ms
+- **Percentage of Total**: 100.4%
+
+### Bottleneck 5
+- **Query**: Retrieve stored information about natural language processing techniques...
+- **Slowest Node**: error_handler
+- **Duration**: 100.00ms
+- **Percentage of Total**: 106.1%
+
+---
+
+## Failure Analysis
+
+
+### Failure 1
+- **Query**: What are the latest developments in quantum computing in 2026?...
+- **Failed Node**: error_handler
+- **Error**: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+
+### Failure 2
+- **Query**: What information do we have stored about machine learning algorithms?...
+- **Failed Node**: error_handler
+- **Error**: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+
+### Failure 3
+- **Query**: Conduct a comprehensive research on artificial intelligence ethics frameworks...
+- **Failed Node**: error_handler
+- **Error**: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+
+### Failure 4
+- **Query**: Find recent research papers on neural network architectures...
+- **Failed Node**: error_handler
+- **Error**: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+
+### Failure 5
+- **Query**: Retrieve stored information about natural language processing techniques...
+- **Failed Node**: error_handler
+- **Error**: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+
+---
+
+## Recommendations
+
+### Performance Optimization
+
+
+1. **Primary Bottleneck**: error_handler
+   - Average duration: 100.00ms
+   - **Proposed Fix**: 
+     - Profile node execution in detail
+     - Implement caching where applicable
+     - Consider async execution
+     - Optimize data processing
+
+### Reliability Improvements
+
+1. **Error Handling**: Add retry logic with exponential backoff
+2. **Timeout Management**: Implement per-node timeout limits
+3. **Graceful Degradation**: Provide fallback responses on failures
+4. **Circuit Breakers**: Prevent cascading failures
+
+### Monitoring Enhancements
+
+1. **Real-time Alerts**: Set up alerts for slow nodes (>5s)
+2. **Dashboard**: Create performance monitoring dashboard
+3. **Logging**: Enhance structured logging for debugging
+4. **Metrics**: Track success rates, latencies, and error rates
+
+---
+
+## LangSmith Integration
+
+
+✅ **LangSmith tracing is enabled**
+
+View detailed traces at: https://smith.langchain.com/
+
+Project: autonomous-research-agent-eval
+
+The LangSmith dashboard provides:
+- Visual trace timelines
+- Detailed span information
+- Token usage tracking
+- Cost analysis
+- Error stack traces
+
+---
+
+**End of Analysis**

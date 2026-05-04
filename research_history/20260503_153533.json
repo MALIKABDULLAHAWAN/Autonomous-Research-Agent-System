@@ -1,0 +1,48 @@
+{
+  "id": "20260503_153533",
+  "timestamp": "2026-05-03T15:35:33.581085",
+  "query": "The future of autonomous vehicles in 2030",
+  "summary": "The future of autonomous vehicles in 2030 is expected to be significant, with various predictions and forecasts suggesting that autonomous vehicles will become increasingly common on roads worldwide. ...",
+  "duration": 9.194091320037842,
+  "rating": 0,
+  "executive_summary": "The future of autonomous vehicles in 2030 is expected to be significant, with various predictions and forecasts suggesting that autonomous vehicles will become increasingly common on roads worldwide. By 2030, it is expected that one in 10 vehicles will be autonomous, and the total contribution to the US economy will be $13.7 billion. Autonomous vehicles are expected to cut traffic congestion by 30% and redefine how cities function and how businesses operate. However, there are also challenges and limitations to the widespread adoption of autonomous vehicles, including liability and legal issues, data security concerns, and the need for further research and development.\n\nThe autonomous vehicles market is expected to grow at a CAGR of 19.9% during the forecast period, driven by increasing demand for commercial applications, such as logistics and transportation services. The market is also expected to be driven by the integration of autonomous technology into public transportation and shared mobility services, which is expected to increase safety and efficiency.\n\nOverall, the future of autonomous vehicles in 2030 is expected to be significant, with various predictions and forecasts suggesting that autonomous vehicles will become increasingly common on roads worldwide. However, there are also challenges and limitations to the widespread adoption of autonomous vehicles, which need to be addressed through further research and development.",
+  "key_findings": [
+    {
+      "title": "Key Finding",
+      "description": "The future of autonomous vehicles in 2030 is expected to be significant, with various predictions and forecasts suggesting that autonomous vehicles will become increasingly common on roads worldwide. By 2030, it is expected that one in 10 vehicles will be autonomous, and the total contribution to the US economy will be $13.7 billion. Autonomous vehicles are expected to cut traffic congestion by 30% and redefine how cities function and how businesses operate. However, there are also challenges an",
+      "supporting_sources": [
+        "https://www.techrepublic.com/article/1-in-10-vehicles-will-be-autonomous-by-2030/",
+        "https://www.giiresearch.com/report/smrc1494738-autonomous-vehicles-market-forecasts-global.html",
+        "https://www.strategicmarketresearch.com/market-report/autonomous-car-market"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "title": "1 in 10 vehicles will be autonomous by 2030 - TechRepublic",
+      "source_url": "https://www.techrepublic.com/article/1-in-10-vehicles-will-be-autonomous-by-2030/",
+      "snippet": ""
+    },
+    {
+      "title": "Autonomous Vehicles Market Forecasts to 2030 - Global Analysis",
+      "source_url": "https://www.giiresearch.com/report/smrc1494738-autonomous-vehicles-market-forecasts-global.html",
+      "snippet": ""
+    },
+    {
+      "title": "Autonomous Car Market Trends & Future of Autonomous vehicles",
+      "source_url": "https://www.strategicmarketresearch.com/market-report/autonomous-car-market",
+      "snippet": ""
+    },
+    {
+      "title": "The Future of Autonomous Vehicles: Market Predictions for 2030 (Growth & Expansion Stats) | PatentPC",
+      "source_url": "https://patentpc.com/blog/the-future-of-autonomous-vehicles-market-predictions-for-2030-growth-expansion-stats",
+      "snippet": ""
+    },
+    {
+      "title": "Autonomous Vehicles by 2030: A Realistic Look at Progress, Limitations, and the Road Ahead - AloneReaders.com",
+      "source_url": "https://www.alonereaders.com/article/details/3702/autonomous-vehicles-by-2030-a-realistic-look-at-progress-limitations-and-the-road-ahead",
+      "snippet": ""
+    }
+  ],
+  "quality_score": 0.9
+}

@@ -1,0 +1,51 @@
+name: Agentic CI/CD Quality Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          
+      - name: Build Container (Dry Run)
+        run: |
+          docker build -t research-agent-test .
+          
+      - name: Run Automated Quality Gate
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LANGCHAIN_API_KEY: ${{ secrets.LANGCHAIN_API_KEY }}
+        run: |
+          # This script exits with 1 if quality thresholds are not met
+          python run_eval.py --thresholds eval_thresholds.json --limit 5
+          
+      - name: Security & Guardrail Audit
+        run: |
+          python secured_graph.py --test-security
+          
+  deploy:
+    needs: evaluate
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Staging
+        run: |
+          echo "Quality Gate Passed! Deploying to container registry..."
+          # docker build -t research-agent .
+          # docker push ...

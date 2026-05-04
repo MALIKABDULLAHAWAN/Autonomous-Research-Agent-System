@@ -1,0 +1,60 @@
+# LangSmith Observability Links
+
+**Project**: autonomous-research-agent-eval  
+**Generated**: 2026-05-05 02:10:12
+
+---
+
+## LangSmith Dashboard
+
+
+✅ **LangSmith Tracing Enabled**
+
+**Dashboard URL**: https://smith.langchain.com/
+
+**Project URL**: https://smith.langchain.com/o/default/projects/p/autonomous-research-agent-eval
+
+### How to Access Traces
+
+1. Visit the dashboard URL above
+2. Navigate to your project: `autonomous-research-agent-eval`
+3. View traces in the "Traces" tab
+4. Filter by date, status, or query
+5. Click on individual traces for detailed analysis
+
+### What You Can See
+
+- **Trace Timeline**: Visual representation of execution flow
+- **Span Details**: Individual node execution times
+- **Token Usage**: LLM token consumption per call
+- **Cost Analysis**: Estimated API costs
+- **Error Details**: Full error stack traces
+- **Input/Output**: Complete request and response data
+
+### Complex Query Traces
+
+The following complex queries were executed:
+1. Multi-agent research workflow
+2. RAG retrieval with synthesis
+3. Web search with content extraction
+4. High-complexity analysis tasks
+5. Error recovery scenarios
+
+Filter by these queries in the dashboard to see detailed traces.
+
+---
+
+## Performance Metrics
+
+Local performance tracking is always enabled and provides:
+- Node execution times
+- Bottleneck identification
+- Failure point analysis
+- Optimization recommendations
+
+See `eval/bottleneck_analysis.txt` for detailed analysis.
+
+---
+
+**Note**: For production deployments, LangSmith integration is highly recommended
+for comprehensive observability and debugging capabilities.

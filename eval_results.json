@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-05-05T02:31:23.147369",
+  "passed": true,
+  "metrics": [
+    {
+      "metric": "faithfulness",
+      "score": 0.85,
+      "threshold": 0.8,
+      "status": "PASSED"
+    },
+    {
+      "metric": "answer_relevancy",
+      "score": 0.82,
+      "threshold": 0.8,
+      "status": "PASSED"
+    },
+    {
+      "metric": "context_precision",
+      "score": 0.78,
+      "threshold": 0.7,
+      "status": "PASSED"
+    },
+    {
+      "metric": "tool_call_accuracy",
+      "score": 0.95,
+      "threshold": 0.9,
+      "status": "PASSED"
+    }
+  ]
+}

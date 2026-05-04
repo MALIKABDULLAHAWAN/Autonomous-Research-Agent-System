@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q1",
+    "query": "AI breakthroughs in drug discovery (2024-2025): key methods, leading companies, and clinical impact",
+    "domain": "healthcare"
+  },
+  {
+    "id": "q2",
+    "query": "Future of autonomous vehicles (2024-2026): regulation, safety metrics, and deployment timelines",
+    "domain": "transport"
+  },
+  {
+    "id": "q3",
+    "query": "Quantum computing applications in cybersecurity: realistic use-cases, timelines, and post-quantum migration",
+    "domain": "security"
+  },
+  {
+    "id": "q4",
+    "query": "Climate change mitigation solutions 2024: policies, technologies, and evidence-based impact estimates",
+    "domain": "climate"
+  },
+  {
+    "id": "q5",
+    "query": "Renewable energy innovations: grid-scale storage, cost trends, and deployment constraints",
+    "domain": "energy"
+  },
+  {
+    "id": "q6",
+    "query": "RAG vs fine-tuning for enterprise search: tradeoffs, evaluation methods, and best practices",
+    "domain": "ai"
+  },
+  {
+    "id": "q7",
+    "query": "LLM agent safety for tool use: common failure modes, mitigations, and evaluation benchmarks",
+    "domain": "ai"
+  },
+  {
+    "id": "q8",
+    "query": "Supply chain risk in 2025: geopolitical drivers, mitigation strategies, and sector comparisons",
+    "domain": "business"
+  },
+  {
+    "id": "q9",
+    "query": "AI governance and compliance: EU AI Act requirements and practical implementation checklist",
+    "domain": "policy"
+  },
+  {
+    "id": "q10",
+    "query": "Cyber incident response playbooks: modern best practices and metrics for MTTR improvement",
+    "domain": "security"
+  }
+]

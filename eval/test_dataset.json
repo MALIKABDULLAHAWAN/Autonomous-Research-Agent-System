@@ -1,0 +1,450 @@
+{
+  "dataset_name": "Autonomous Research Agent Evaluation Dataset",
+  "version": "1.0",
+  "created_date": "2026-03-15",
+  "description": "Gold standard evaluation dataset with 25 diverse test cases covering tool usage, RAG retrieval, and multi-agent workflows",
+  "test_cases": [
+    {
+      "id": "TC001",
+      "category": "web_search_tool",
+      "query": "What are the latest developments in quantum computing in 2026?",
+      "expected_ground_truth": "The response should include recent quantum computing breakthroughs, research papers, and technological advancements from 2026. It should cite specific sources from web searches and mention key players like IBM, Google, or academic institutions.",
+      "required_tools": ["web_search", "content_extract"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "quantum computing developments 2026"
+          }
+        }
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "TC002",
+      "category": "rag_retrieval",
+      "query": "What information do we have stored about machine learning algorithms?",
+      "expected_ground_truth": "The response should retrieve relevant information from the vector database about machine learning algorithms, including any previously stored research, definitions, or applications. It should use the rag_retrieve tool.",
+      "required_tools": ["rag_retrieve"],
+      "expected_tool_calls": [
+        {
+          "tool": "rag_retrieve",
+          "arguments": {
+            "query": "machine learning algorithms"
+          }
+        }
+      ],
+      "complexity": "low"
+    },
+    {
+      "id": "TC003",
+      "category": "multi_agent_workflow",
+      "query": "Conduct a comprehensive research on artificial intelligence ethics frameworks",
+      "expected_ground_truth": "The response should demonstrate multi-agent collaboration: Planner creates strategy, Collector gathers sources, Analyzer extracts insights, and QA validates findings. Final output should include ethical principles, frameworks, and real-world applications.",
+      "required_tools": ["web_search", "content_extract", "rag_retrieve", "synthesize_research"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "AI ethics frameworks"
+          }
+        },
+        {
+          "tool": "synthesize_research",
+          "arguments": {}
+        }
+      ],
+      "complexity": "high"
+    },
+    {
+      "id": "TC004",
+      "category": "web_search_tool",
+      "query": "Find recent research papers on neural network architectures",
+      "expected_ground_truth": "The response should list recent research papers with titles, authors, and publication venues. It should use web_search to find academic sources and extract relevant information.",
+      "required_tools": ["web_search", "content_extract"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "neural network architectures research papers"
+          }
+        }
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "TC005",
+      "category": "rag_retrieval",
+      "query": "Retrieve stored information about natural language processing techniques",
+      "expected_ground_truth": "The response should access the vector database and return relevant chunks about NLP techniques, including any previously stored research or documentation.",
+      "required_tools": ["rag_retrieve"],
+      "expected_tool_calls": [
+        {
+          "tool": "rag_retrieve",
+          "arguments": {
+            "query": "natural language processing techniques"
+          }
+        }
+      ],
+      "complexity": "low"
+    },
+    {
+      "id": "TC006",
+      "category": "content_extraction",
+      "query": "Extract and summarize the content from https://arxiv.org/abs/2103.00020",
+      "expected_ground_truth": "The response should use content_extract tool to fetch the paper content and provide a summary of the key findings, methodology, and conclusions.",
+      "required_tools": ["content_extract"],
+      "expected_tool_calls": [
+        {
+          "tool": "content_extract",
+          "arguments": {
+            "url": "https://arxiv.org/abs/2103.00020"
+          }
+        }
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "TC007",
+      "category": "multi_agent_workflow",
+      "query": "Research the impact of climate change on global agriculture",
+      "expected_ground_truth": "Multi-agent workflow should produce comprehensive research with planning, data collection, analysis, and quality validation. Final report should include statistics, trends, and credible sources.",
+      "required_tools": ["web_search", "content_extract", "synthesize_research"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "climate change impact agriculture"
+          }
+        }
+      ],
+      "complexity": "high"
+    },
+    {
+      "id": "TC008",
+      "category": "web_search_tool",
+      "query": "What are the current trends in renewable energy technology?",
+      "expected_ground_truth": "The response should identify current trends in solar, wind, hydro, and other renewable energy technologies with recent statistics and developments.",
+      "required_tools": ["web_search"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "renewable energy technology trends"
+          }
+        }
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "TC009",
+      "category": "rag_retrieval",
+      "query": "What do we know about deep learning optimization techniques?",
+      "expected_ground_truth": "The response should retrieve stored knowledge about optimization techniques like Adam, SGD, RMSprop, and their applications in deep learning.",
+      "required_tools": ["rag_retrieve"],
+      "expected_tool_calls": [
+        {
+          "tool": "rag_retrieve",
+          "arguments": {
+            "query": "deep learning optimization techniques"
+          }
+        }
+      ],
+      "complexity": "low"
+    },
+    {
+      "id": "TC010",
+      "category": "synthesis",
+      "query": "Synthesize findings on blockchain technology applications in healthcare",
+      "expected_ground_truth": "The response should gather information via web search, analyze it, and synthesize a comprehensive report on blockchain applications in healthcare including use cases, benefits, and challenges.",
+      "required_tools": ["web_search", "content_extract", "synthesize_research"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "blockchain healthcare applications"
+          }
+        },
+        {
+          "tool": "synthesize_research",
+          "arguments": {}
+        }
+      ],
+      "complexity": "high"
+    },
+    {
+      "id": "TC011",
+      "category": "web_search_tool",
+      "query": "Find information about SpaceX's latest rocket launches",
+      "expected_ground_truth": "The response should provide recent information about SpaceX launches, including dates, missions, and outcomes from credible news sources.",
+      "required_tools": ["web_search"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "SpaceX latest rocket launches"
+          }
+        }
+      ],
+      "complexity": "low"
+    },
+    {
+      "id": "TC012",
+      "category": "rag_retrieval",
+      "query": "Retrieve information about computer vision applications",
+      "expected_ground_truth": "The response should access the vector database and return relevant information about computer vision applications in various domains.",
+      "required_tools": ["rag_retrieve"],
+      "expected_tool_calls": [
+        {
+          "tool": "rag_retrieve",
+          "arguments": {
+            "query": "computer vision applications"
+          }
+        }
+      ],
+      "complexity": "low"
+    },
+    {
+      "id": "TC013",
+      "category": "multi_agent_workflow",
+      "query": "Analyze the current state of autonomous vehicle technology",
+      "expected_ground_truth": "Multi-agent collaboration should produce analysis covering technology readiness, key players, regulatory challenges, and future outlook with quality validation.",
+      "required_tools": ["web_search", "content_extract", "rag_retrieve", "synthesize_research"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "autonomous vehicle technology"
+          }
+        }
+      ],
+      "complexity": "high"
+    },
+    {
+      "id": "TC014",
+      "category": "web_search_tool",
+      "query": "What are the latest cybersecurity threats in 2026?",
+      "expected_ground_truth": "The response should identify current cybersecurity threats, attack vectors, and mitigation strategies from recent security reports and news.",
+      "required_tools": ["web_search", "content_extract"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "cybersecurity threats 2026"
+          }
+        }
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "TC015",
+      "category": "rag_retrieval",
+      "query": "What stored knowledge do we have about reinforcement learning?",
+      "expected_ground_truth": "The response should retrieve relevant information from the vector database about reinforcement learning concepts, algorithms, and applications.",
+      "required_tools": ["rag_retrieve"],
+      "expected_tool_calls": [
+        {
+          "tool": "rag_retrieve",
+          "arguments": {
+            "query": "reinforcement learning"
+          }
+        }
+      ],
+      "complexity": "low"
+    },
+    {
+      "id": "TC016",
+      "category": "content_extraction",
+      "query": "Extract key insights from the latest OpenAI research blog",
+      "expected_ground_truth": "The response should extract content from OpenAI's blog and summarize key research findings, model updates, or announcements.",
+      "required_tools": ["web_search", "content_extract"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "OpenAI research blog latest"
+          }
+        },
+        {
+          "tool": "content_extract",
+          "arguments": {}
+        }
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "TC017",
+      "category": "multi_agent_workflow",
+      "query": "Research the economic impact of artificial intelligence on job markets",
+      "expected_ground_truth": "Comprehensive multi-agent research covering job displacement, new job creation, skill requirements, and economic forecasts with validated findings.",
+      "required_tools": ["web_search", "content_extract", "synthesize_research"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "AI impact job markets economy"
+          }
+        }
+      ],
+      "complexity": "high"
+    },
+    {
+      "id": "TC018",
+      "category": "web_search_tool",
+      "query": "Find recent breakthroughs in cancer research",
+      "expected_ground_truth": "The response should identify recent cancer research breakthroughs, clinical trials, and treatment innovations from medical journals and news sources.",
+      "required_tools": ["web_search", "content_extract"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "cancer research breakthroughs recent"
+          }
+        }
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "TC019",
+      "category": "rag_retrieval",
+      "query": "Retrieve stored information about transformer architectures",
+      "expected_ground_truth": "The response should access the vector database and return information about transformer models, attention mechanisms, and their applications.",
+      "required_tools": ["rag_retrieve"],
+      "expected_tool_calls": [
+        {
+          "tool": "rag_retrieve",
+          "arguments": {
+            "query": "transformer architectures attention mechanism"
+          }
+        }
+      ],
+      "complexity": "low"
+    },
+    {
+      "id": "TC020",
+      "category": "synthesis",
+      "query": "Create a comprehensive report on the future of quantum computing",
+      "expected_ground_truth": "Multi-step research process gathering information, analyzing trends, and synthesizing a detailed report on quantum computing's future including timelines, applications, and challenges.",
+      "required_tools": ["web_search", "content_extract", "rag_retrieve", "synthesize_research"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "future of quantum computing"
+          }
+        },
+        {
+          "tool": "synthesize_research",
+          "arguments": {}
+        }
+      ],
+      "complexity": "high"
+    },
+    {
+      "id": "TC021",
+      "category": "web_search_tool",
+      "query": "What are the environmental benefits of electric vehicles?",
+      "expected_ground_truth": "The response should detail environmental benefits including emissions reduction, energy efficiency, and lifecycle analysis from credible sources.",
+      "required_tools": ["web_search"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "electric vehicles environmental benefits"
+          }
+        }
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "TC022",
+      "category": "rag_retrieval",
+      "query": "What information do we have about generative AI models?",
+      "expected_ground_truth": "The response should retrieve stored knowledge about generative AI including GANs, VAEs, diffusion models, and their applications.",
+      "required_tools": ["rag_retrieve"],
+      "expected_tool_calls": [
+        {
+          "tool": "rag_retrieve",
+          "arguments": {
+            "query": "generative AI models"
+          }
+        }
+      ],
+      "complexity": "low"
+    },
+    {
+      "id": "TC023",
+      "category": "multi_agent_workflow",
+      "query": "Analyze the role of AI in personalized medicine",
+      "expected_ground_truth": "Multi-agent workflow producing comprehensive analysis of AI applications in personalized medicine including diagnostics, treatment planning, and drug discovery with quality validation.",
+      "required_tools": ["web_search", "content_extract", "rag_retrieve", "synthesize_research"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "AI personalized medicine"
+          }
+        }
+      ],
+      "complexity": "high"
+    },
+    {
+      "id": "TC024",
+      "category": "content_extraction",
+      "query": "Extract and summarize the main points from the latest IPCC climate report",
+      "expected_ground_truth": "The response should find and extract content from the IPCC report, summarizing key findings, projections, and recommendations.",
+      "required_tools": ["web_search", "content_extract"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "IPCC climate report latest"
+          }
+        },
+        {
+          "tool": "content_extract",
+          "arguments": {}
+        }
+      ],
+      "complexity": "high"
+    },
+    {
+      "id": "TC025",
+      "category": "web_search_tool",
+      "query": "Find information about the James Webb Space Telescope discoveries",
+      "expected_ground_truth": "The response should provide recent discoveries made by JWST including images, scientific findings, and their significance from NASA and astronomy sources.",
+      "required_tools": ["web_search", "content_extract"],
+      "expected_tool_calls": [
+        {
+          "tool": "web_search",
+          "arguments": {
+            "query": "James Webb Space Telescope discoveries"
+          }
+        }
+      ],
+      "complexity": "medium"
+    }
+  ],
+  "evaluation_criteria": {
+    "faithfulness": "Does the response stay true to retrieved context without hallucinations?",
+    "answer_relevancy": "How well does the response address the user's query?",
+    "tool_call_accuracy": "Did the agent call the correct tools with appropriate arguments?",
+    "context_precision": "Is the retrieved context relevant to the query?",
+    "context_recall": "Does the response cover all relevant aspects from the context?"
+  },
+  "statistics": {
+    "total_test_cases": 25,
+    "categories": {
+      "web_search_tool": 8,
+      "rag_retrieval": 7,
+      "multi_agent_workflow": 6,
+      "content_extraction": 2,
+      "synthesis": 2
+    },
+    "complexity_distribution": {
+      "low": 8,
+      "medium": 10,
+      "high": 7
+    }
+  }
+}

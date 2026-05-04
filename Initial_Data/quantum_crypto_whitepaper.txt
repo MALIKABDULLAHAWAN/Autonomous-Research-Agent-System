@@ -1,0 +1,15 @@
+Research Topic: The impact of quantum computing on modern cryptography.
+Date: 2026-05-01
+Author: Dr. Alice Smith
+Department: Cybersecurity Research
+
+Abstract:
+This document explores the potential threats posed by quantum computers to current asymmetric cryptographic algorithms, specifically RSA and Elliptic Curve Cryptography (ECC). We discuss the timeline for 'Q-Day' and the urgent need for post-quantum cryptographic (PQC) standards.
+
+Key Findings:
+1. Shor's algorithm can factorize large integers in polynomial time.
+2. Grover's algorithm reduces the effective key size of symmetric ciphers.
+3. NIST is currently standardizing lattice-based and isogeny-based PQC algorithms.
+
+Priority: High
+Status: Published
