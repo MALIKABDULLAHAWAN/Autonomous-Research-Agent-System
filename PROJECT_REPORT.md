@@ -501,8 +501,20 @@ The system is packaged into a **reproducible container image** to ensure consist
 #### 3. Multi-Service Orchestration
 - **Services**: The system orchestrates the **Agent API** (FastAPI), **Vector Store** (ChromaDB), and **Monitoring** (Prometheus/Grafana).
 - **Service Discovery**: Services communicate via a dedicated bridge network (`research-network`), allowing the agent to find ChromaDB using its service name (e.g., `http://chromadb:8000`).
-- **Persistence**: Volumes are defined for `/chroma/data`, ensuring that the vector index survives container restarts and upgrades.
 - **Unified Deployment**: The agent container runs both the FastAPI backend and Streamlit UI simultaneously using a `start.sh` script, providing a complete "Research Station" with a single command.
+
+### Industrial Rationale & Design Decisions
+The following architectural choices were made to meet industrial-grade standards:
+
+1. **Security (Secret-Free Images)**: By using environment-based injection, we ensure that our Docker images can be safely shared on public registries (like Docker Hub) without exposing Groq or OpenAI keys.
+2. **Reliability (Multi-Service Orchestration)**: Separating the database (ChromaDB) from the application (Agent) allows for independent scaling and ensures that data persistence is managed at the infrastructure level via volumes.
+3. **Quality (Automated Gates)**: Moving from manual testing to a CI-ready script (`run_eval.py`) ensures that the "Agent Quality" is treated with the same rigor as "Code Quality."
+
+---
+
+## 🎓 Viva Preparation & Demo Guide
+For a detailed script and step-by-step instructions on how to demonstrate this system to examiners, refer to the **[INDUSTRIAL_VIVA_PREP.md](file:///c:/Users/Saaz/Desktop/LAB/Autonomous-Research-Agent-System-main/INDUSTRIAL_VIVA_PREP.md)**.
+
 
 
 ### Lab 10: Automated Quality Gates (CI/CD)
