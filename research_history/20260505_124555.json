@@ -1,0 +1,39 @@
+{
+  "id": "20260505_124555",
+  "timestamp": "2026-05-05T12:45:55.266069",
+  "query": "quantum computing in ai\n",
+  "summary": "RESEARCH SUMMARY FOR: quantum computing in ai\n\n\nSolid-state batteries (SSBs) represent the next frontier in energy storage, promising higher energy density, improved safety, and faster charging compar...",
+  "duration": 2.4281272888183594,
+  "rating": 0,
+  "executive_summary": "RESEARCH SUMMARY FOR: quantum computing in ai\n\n\nSolid-state batteries (SSBs) represent the next frontier in energy storage, promising higher energy density, improved safety, and faster charging compared to traditional lithium-ion batteries. Major players like Toyota and QuantumScape are targeting commercial deployment by 2027-2030.",
+  "key_findings": [
+    {
+      "title": "Energy Density",
+      "description": "SSBs could double the energy density of current EVs.",
+      "supporting_sources": []
+    },
+    {
+      "title": "Safety",
+      "description": "Eliminates risk of thermal runaway.",
+      "supporting_sources": []
+    },
+    {
+      "title": "Manufacturing",
+      "description": "Requires high pressure assembly.",
+      "supporting_sources": []
+    }
+  ],
+  "citations": [
+    {
+      "title": "Roadmap 2024",
+      "source_url": "https://arxiv.org/abs/example-ssb",
+      "snippet": ""
+    },
+    {
+      "title": "Q3 Report",
+      "source_url": "https://ir.quantumscape.com/",
+      "snippet": ""
+    }
+  ],
+  "quality_score": 0.92
+}
