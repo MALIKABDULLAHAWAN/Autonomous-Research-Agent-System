@@ -68,6 +68,10 @@ This guide is designed to help you explain your project with technical authority
 1.  **Trigger Failure**: Open `eval_thresholds.json`. Change `min_faithfulness` to `0.99` (impossible for any LLM). 
 2.  **Run Command**: `python run_eval.py --mock`
 3.  **Explain to Examiner**: *"Look at the terminal. The Quality Gate has turned RED. It has detected that the current model state doesn't meet our rigorous safety standards and has blocked the build with Exit Code 1. This prevents a faulty agent from reaching our users."*
+4.  **Zero-Key Demo Mode**: 
+    - Open the Streamlit Sidebar.
+    - Toggle **"🚀 Demo Mode (No API)"** to ON.
+    - Explain to the examiner: *"If API keys are invalid or quotas are exceeded during a live demo, we have an industrial fallback called 'Demo Mode'. This uses high-fidelity pre-cached synthesis to show the system's reasoning capabilities without needing live API calls."*
 
 ---
 

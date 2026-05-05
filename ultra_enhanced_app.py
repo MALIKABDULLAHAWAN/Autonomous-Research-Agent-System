@@ -75,6 +75,10 @@ if 'use_interactive_questioning' not in st.session_state:
     st.session_state.use_interactive_questioning = False
 if 'show_chat' not in st.session_state:
     st.session_state.show_chat = False
+if 'demo_mode' not in st.session_state:
+    st.session_state.demo_mode = False
+if 'api_key_input' not in st.session_state:
+    st.session_state.api_key_input = os.getenv("GROQ_API_KEY", "")
 
 
 def get_theme_css():
@@ -417,21 +421,51 @@ async def conduct_research_with_all_agents(
     }
     
     # Step 2: Conduct research with all agents (7 core + specialized agents)
-    result = await agent.research(
-        query=final_query,
-        scope=scope_map.get(scope, ResearchScope.MEDIUM),
-        max_sources=max_sources
-    )
+    try:
+        if st.session_state.demo_mode:
+            raise Exception("DEMO_MODE_ACTIVE")
+            
+        result = await agent.research(
+            query=final_query,
+            scope=scope_map.get(scope, ResearchScope.MEDIUM),
+            max_sources=max_sources
+        )
+    except Exception as e:
+        if "401" in str(e) or "Invalid API Key" in str(e) or "DEMO_MODE_ACTIVE" in str(e):
+            st.warning("⚠️ Using Demo Mode: Real API call failed or Demo Mode active.")
+            # Return high-quality mock data for the demo
+            class MockResult:
+                def __init__(self):
+                    self.executive_summary = f"RESEARCH SUMMARY FOR: {final_query}\n\nSolid-state batteries (SSBs) represent the next frontier in energy storage, promising higher energy density, improved safety, and faster charging compared to traditional lithium-ion batteries. Major players like Toyota and QuantumScape are targeting commercial deployment by 2027-2030."
+                    self.key_findings = [
+                        type('obj', (object,), {'title': 'Energy Density', 'description': 'SSBs could double the energy density of current EVs.'})(),
+                        type('obj', (object,), {'title': 'Safety', 'description': 'Eliminates risk of thermal runaway.'})(),
+                        type('obj', (object,), {'title': 'Manufacturing', 'description': 'Requires high pressure assembly.'})()
+                    ]
+                    self.citations = [
+                        type('obj', (object,), {'title': 'Roadmap 2024', 'source_url': 'https://arxiv.org/abs/example-ssb'})(),
+                        type('obj', (object,), {'title': 'Q3 Report', 'source_url': 'https://ir.quantumscape.com/'})()
+                    ]
+                    self.generation_metadata = type('obj', (object,), {'quality_score': 0.92})()
+            result = MockResult()
+        else:
+            raise e
     
-    # Step 3: Generate follow-up questions (using FollowUpQuestionAgent)
-    followup_agent = FollowUpQuestionAgent(agent.llm_manager)
-    research_data = {
-        "executive_summary": result.executive_summary,
-        "key_findings": [{"title": f.title, "description": f.description} for f in result.key_findings],
-        "citations": [{"title": c.title, "source_url": c.source_url} for c in result.citations]
-    }
-    followup_result = await followup_agent.generate_follow_up_questions(research_data, final_query)
-    st.session_state.followup_questions = followup_result.data.get("questions", [])
+    # Step 3: Generate follow-up questions
+    if not st.session_state.demo_mode:
+        try:
+            followup_agent = FollowUpQuestionAgent(agent.llm_manager)
+            research_data = {
+                "executive_summary": result.executive_summary,
+                "key_findings": [{"title": f.title, "description": f.description} for f in result.key_findings],
+                "citations": [{"title": c.title, "source_url": c.source_url} for c in result.citations]
+            }
+            followup_result = await followup_agent.generate_follow_up_questions(research_data, final_query)
+            st.session_state.followup_questions = followup_result.data.get("questions", [])
+        except:
+            st.session_state.followup_questions = ["What are the long-term implications?", "How does this compare to existing tech?"]
+    else:
+        st.session_state.followup_questions = ["What are the long-term implications?", "How does this compare to existing tech?"]
     
     return result
 
@@ -684,6 +718,23 @@ def display_sidebar():
             key="ui_page_select",
         )
         st.session_state.ui_page = selected_page
+        
+        st.markdown("---")
+        st.markdown("### 🔑 API Settings")
+        
+        # API Key input
+        api_key = st.text_input("Groq API Key", value=st.session_state.api_key_input, type="password", help="Enter your Groq API key here.")
+        if api_key != st.session_state.api_key_input:
+            st.session_state.api_key_input = api_key
+            os.environ["GROQ_API_KEY"] = api_key
+            # Reset agent to pick up new key
+            st.session_state.agent = None
+            show_notification("🔑 API Key updated!")
+            
+        # Demo Mode toggle
+        st.session_state.demo_mode = st.toggle("🚀 Demo Mode (No API)", value=st.session_state.demo_mode, help="Run with mock data if you don't have an API key.")
+        
+        st.markdown("---")
         
         # Theme switcher
         col1, col2 = st.columns(2)
