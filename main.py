@@ -4,11 +4,13 @@ import json
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
+from pydantic import BaseModel
 from langchain_core.messages import HumanMessage, AIMessage
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 
 from secured_graph import secured_app, workflow
 from schema import ChatRequest, ChatResponse, SystemStatus
+import feedback_logger
 
 from prometheus_client import Counter, Histogram, make_asgi_app
 import time
@@ -153,6 +155,53 @@ async def stream_chat(request: ChatRequest):
             yield f"data: {json.dumps({'error': str(e)})}\n\n"
 
     return StreamingResponse(event_generator(), media_type="text/event-stream")
+
+# ── Feedback endpoints (Lab 12) ───────────────────────────────────────────────
+
+class FeedbackRequest(BaseModel):
+    user_input: str
+    agent_response: str
+    feedback: str           # "good" | "bad"
+    session_id: str = ""
+    duration_seconds: float = 0.0
+    quality_score: float = 0.0
+
+
+class FeedbackUpdateRequest(BaseModel):
+    record_id: str
+    feedback: str           # "good" | "bad"
+
+
+@app.post("/feedback", summary="Log user feedback for an agent response")
+async def submit_feedback(req: FeedbackRequest):
+    """Store a Good/Bad rating alongside the original query and response."""
+    if req.feedback not in ("good", "bad"):
+        raise HTTPException(status_code=422, detail="feedback must be 'good' or 'bad'")
+    record = feedback_logger.log_interaction(
+        user_input=req.user_input,
+        agent_response=req.agent_response,
+        feedback=req.feedback,
+        session_id=req.session_id,
+        duration_seconds=req.duration_seconds,
+        quality_score=req.quality_score,
+    )
+    return {"status": "logged", "record_id": record["id"]}
+
+
+@app.patch("/feedback/{record_id}", summary="Update feedback for an existing record")
+async def update_feedback(record_id: str, req: FeedbackUpdateRequest):
+    if req.feedback not in ("good", "bad"):
+        raise HTTPException(status_code=422, detail="feedback must be 'good' or 'bad'")
+    updated = feedback_logger.update_feedback(record_id, req.feedback)
+    if not updated:
+        raise HTTPException(status_code=404, detail=f"Record {record_id} not found")
+    return {"status": "updated", "record_id": record_id}
+
+
+@app.get("/feedback/log", summary="Return all feedback log entries")
+async def get_feedback_log():
+    return {"records": feedback_logger.load_all()}
+
 
 if __name__ == "__main__":
     import uvicorn

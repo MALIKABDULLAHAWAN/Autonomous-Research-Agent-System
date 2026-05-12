@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Saaz\\\\Desktop\\\\LAB\\\\Autonomous-Research-Agent-System-main\\\\.claude\\\\worktrees\\\\jolly-poitras-1cad85\" -Force)",
+      "Bash(python analyze.py --report)",
+      "Bash(python analyze.py)"
+    ]
+  }
+}

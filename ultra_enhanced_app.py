@@ -20,6 +20,7 @@ import plotly.express as px
 import pandas as pd
 from io import BytesIO
 import base64
+import feedback_logger
 
 # Page configuration
 st.set_page_config(
@@ -79,6 +80,9 @@ if 'demo_mode' not in st.session_state:
     st.session_state.demo_mode = False
 if 'api_key_input' not in st.session_state:
     st.session_state.api_key_input = os.getenv("GROQ_API_KEY", "")
+# feedback tracking: session_id -> "good" | "bad" | None
+if 'feedback_given' not in st.session_state:
+    st.session_state.feedback_given = {}
 
 
 def get_theme_css():
@@ -307,7 +311,24 @@ def save_chat_session(query: str, result: Any, duration: float):
     
     with open(save_dir / f"{session['id']}.json", 'w') as f:
         json.dump(research_data, f, indent=2)
-    
+
+    # Log interaction to feedback_log.json (feedback starts as "pending")
+    quality = research_data.get("quality_score", 0.0)
+    summary_snippet = research_data.get("executive_summary", "")[:500]
+    fb_record = feedback_logger.log_interaction(
+        user_input=query,
+        agent_response=summary_snippet,
+        feedback="pending",
+        session_id=session['id'],
+        duration_seconds=round(duration, 2),
+        quality_score=quality,
+    )
+    # Store the log record_id so the UI can update it when the user rates
+    st.session_state.feedback_given[session['id']] = {
+        "record_id": fb_record["id"],
+        "value": None,
+    }
+
     show_notification("✅ Research completed and saved!")
 
 
@@ -711,10 +732,12 @@ def display_sidebar():
     with st.sidebar:
         st.markdown("## 🔬 AI Research Ultra")
 
+        _nav_options = ["🔎 Research", "📚 Knowledge Base", "📈 Evaluation Matrix", "📊 Drift Monitor"]
+        _cur = st.session_state.get("ui_page", "🔎 Research")
         selected_page = st.selectbox(
             "Navigation",
-            ["🔎 Research", "📚 Knowledge Base", "📈 Evaluation Matrix"],
-            index=0 if st.session_state.get("ui_page", "🔎 Research") == "🔎 Research" else 1,
+            _nav_options,
+            index=_nav_options.index(_cur) if _cur in _nav_options else 0,
             key="ui_page_select",
         )
         st.session_state.ui_page = selected_page
@@ -804,6 +827,134 @@ def display_sidebar():
         st.metric("Total Research", len(st.session_state.chat_sessions))
         if st.session_state.bookmarked_findings:
             st.metric("Bookmarks", len(st.session_state.bookmarked_findings))
+
+
+def display_drift_monitor_page():
+    """Live drift-monitoring dashboard powered by feedback_log.json."""
+    import analyze as analyze_mod
+
+    st.markdown("# 📊 Drift Monitor & Feedback Dashboard")
+    st.caption("Real-time view of user-feedback signals collected after every research response (Lab 12)")
+
+    log_path = Path("feedback_log.json")
+    if not log_path.exists():
+        st.warning("No `feedback_log.json` found yet. Submit feedback on a research result to populate it.")
+        return
+
+    stats = analyze_mod.analyse(str(log_path))
+
+    # KPI strip
+    k1, k2, k3, k4, k5 = st.columns(5)
+    k1.metric("Total responses", stats["total_responses"])
+    k2.metric("👍 Good", stats["good_feedback"])
+    k3.metric("👎 Bad", stats["bad_feedback"])
+    k4.metric("Negative rate", f"{stats['negative_rate_pct']}%")
+    k5.metric("Avg duration", f"{stats['avg_duration_seconds']}s")
+
+    # Drift banner
+    d = stats["drift"]
+    banner_color = {
+        "DRIFT-DETECTED": "#dc2626",
+        "IMPROVING": "#16a34a",
+        "STABLE": "#0ea5e9",
+        "insufficient-history": "#64748b",
+    }.get(d["signal"], "#64748b")
+    st.markdown(
+        f"""
+        <div style="background:{banner_color};color:white;padding:14px 18px;
+                    border-radius:12px;margin:1rem 0;display:flex;
+                    justify-content:space-between;align-items:center;">
+            <div>
+                <strong style="font-size:1.05rem;">Drift signal: {d['signal']}</strong><br/>
+                <span style="opacity:.85;">Last 7d neg-rate {d['current_week_neg_rate']}% vs
+                previous 7d {d['previous_week_neg_rate']}% (Δ {d['delta_pct_points']:+}pp)</span>
+            </div>
+            <div style="font-size:2.2rem;">📈</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # Two-column layout: charts + tables
+    col_left, col_right = st.columns([1, 1])
+
+    with col_left:
+        st.markdown("### Feedback distribution")
+        pie = go.Figure(
+            data=[go.Pie(
+                labels=["Good", "Bad", "Pending"],
+                values=[stats["good_feedback"], stats["bad_feedback"], stats["pending_feedback"]],
+                marker_colors=["#16a34a", "#dc2626", "#94a3b8"],
+                hole=0.55,
+            )]
+        )
+        pie.update_layout(height=320, showlegend=True, margin=dict(t=0, b=0, l=0, r=0))
+        st.plotly_chart(pie, use_container_width=True)
+
+    with col_right:
+        st.markdown("### Quality-score distribution")
+        recs = stats["_records"]
+        qs_good = [r["quality_score"] for r in recs if r.get("feedback") == "good"]
+        qs_bad = [r["quality_score"] for r in recs if r.get("feedback") == "bad"]
+        hist = go.Figure()
+        if qs_good:
+            hist.add_trace(go.Histogram(x=qs_good, name="Good", marker_color="#16a34a", opacity=0.75))
+        if qs_bad:
+            hist.add_trace(go.Histogram(x=qs_bad, name="Bad", marker_color="#dc2626", opacity=0.75))
+        hist.update_layout(barmode="overlay", height=320, margin=dict(t=10, b=10, l=0, r=0))
+        st.plotly_chart(hist, use_container_width=True)
+
+    # Daily negative-rate time-series
+    st.markdown("### Daily negative-feedback rate")
+    from collections import defaultdict
+    by_day = defaultdict(list)
+    for r in stats["_records"]:
+        day = r["timestamp"][:10]
+        by_day[day].append(r.get("feedback", "pending"))
+    days = sorted(by_day.keys())
+    neg_rates = [
+        sum(1 for f in by_day[d] if f == "bad") / len(by_day[d]) * 100 for d in days
+    ]
+    ts = go.Figure()
+    ts.add_trace(go.Scatter(x=days, y=neg_rates, mode="lines+markers",
+                            line=dict(color="#dc2626", width=3), fill="tozeroy",
+                            fillcolor="rgba(220,38,38,0.12)"))
+    ts.update_layout(height=320, yaxis_title="Negative rate (%)",
+                     margin=dict(t=10, b=10, l=0, r=0))
+    st.plotly_chart(ts, use_container_width=True)
+
+    # Top failed queries
+    st.markdown("### 🚨 Top 3 failed queries")
+    if stats["top3_failed_queries"]:
+        df_top = pd.DataFrame(stats["top3_failed_queries"], columns=["Query", "Bad ratings"])
+        st.dataframe(df_top, use_container_width=True, hide_index=True)
+    else:
+        st.info("No failed queries yet — feedback loop is clean.")
+
+    # Failure categories
+    if stats["failure_categories"]:
+        st.markdown("### Failure-category breakdown")
+        df_cat = pd.DataFrame(stats["failure_categories"], columns=["Category", "Count"])
+        bar = px.bar(df_cat, x="Category", y="Count", color="Category",
+                     color_discrete_sequence=px.colors.qualitative.Set2)
+        bar.update_layout(showlegend=False, height=320, margin=dict(t=10, b=10, l=0, r=0))
+        st.plotly_chart(bar, use_container_width=True)
+
+    # Actions
+    st.markdown("---")
+    act_a, act_b, act_c = st.columns(3)
+    with act_a:
+        if st.button("🔄 Refresh", use_container_width=True):
+            st.rerun()
+    with act_b:
+        json_blob = json.dumps(stats["_records"], indent=2).encode()
+        st.download_button("📥 Download feedback_log.json", json_blob,
+                           "feedback_log.json", "application/json",
+                           use_container_width=True)
+    with act_c:
+        if st.button("📄 Regenerate analysis_report.md", use_container_width=True):
+            analyze_mod.write_markdown_report(stats)
+            show_notification("analysis_report.md regenerated!")
 
 
 def display_evaluation_matrix_page():
@@ -1024,8 +1175,80 @@ def display_research_results(result: Any, duration: float, session_id: str):
         txt_data = export_research(result, "TXT")
         st.download_button("📃 Text", txt_data, f"research_{session_id}.txt", "text/plain")
     
+    # ── Feedback Collection (Lab 12) ──────────────────────────────────────────
     st.markdown("---")
-    
+    st.markdown("### 📝 Was this response helpful?")
+    st.caption("Your feedback feeds the drift-monitoring loop — see the **📊 Drift Monitor** page.")
+
+    fb_state = st.session_state.feedback_given.get(
+        session_id, {"record_id": None, "value": None, "category": "", "comment": ""}
+    )
+    current_vote = fb_state.get("value")
+
+    if current_vote is None:
+        col_good, col_bad, col_spacer = st.columns([1, 1, 6])
+        with col_good:
+            if st.button("👍 Good", key=f"fb_good_{session_id}", use_container_width=True):
+                if fb_state.get("record_id"):
+                    feedback_logger.update_feedback(fb_state["record_id"], "good")
+                fb_state["value"] = "good"
+                st.session_state.feedback_given[session_id] = fb_state
+                show_notification("Thanks for the positive feedback!")
+                st.rerun()
+        with col_bad:
+            if st.button("👎 Bad", key=f"fb_bad_{session_id}", use_container_width=True):
+                fb_state["value"] = "bad_pending_details"
+                st.session_state.feedback_given[session_id] = fb_state
+                st.rerun()
+
+    elif current_vote == "bad_pending_details":
+        st.warning("Help us improve — tell us what went wrong:")
+        cat = st.selectbox(
+            "Category",
+            feedback_logger.FAILURE_CATEGORIES,
+            key=f"fb_cat_{session_id}",
+        )
+        comment = st.text_area(
+            "Optional comment",
+            key=f"fb_comment_{session_id}",
+            placeholder="Anything else we should know?",
+            height=80,
+        )
+        col_submit, col_skip = st.columns([1, 1])
+        with col_submit:
+            if st.button("Submit feedback", key=f"fb_submit_{session_id}", type="primary", use_container_width=True):
+                if fb_state.get("record_id"):
+                    feedback_logger.update_feedback(
+                        fb_state["record_id"], "bad", category=cat, comment=comment
+                    )
+                fb_state["value"] = "bad"
+                fb_state["category"] = cat
+                fb_state["comment"] = comment
+                st.session_state.feedback_given[session_id] = fb_state
+                show_notification("Feedback recorded — thank you!", type="info")
+                st.rerun()
+        with col_skip:
+            if st.button("Skip details", key=f"fb_skip_{session_id}", use_container_width=True):
+                if fb_state.get("record_id"):
+                    feedback_logger.update_feedback(fb_state["record_id"], "bad")
+                fb_state["value"] = "bad"
+                st.session_state.feedback_given[session_id] = fb_state
+                st.rerun()
+
+    else:
+        icon = "👍" if current_vote == "good" else "👎"
+        detail = f" — *{fb_state['category']}*" if fb_state.get("category") else ""
+        st.success(f"{icon} Feedback recorded: **{current_vote.capitalize()}**{detail}")
+        if st.button("Change feedback", key=f"fb_change_{session_id}"):
+            fb_state["value"] = None
+            fb_state["category"] = ""
+            fb_state["comment"] = ""
+            st.session_state.feedback_given[session_id] = fb_state
+            st.rerun()
+    # ─────────────────────────────────────────────────────────────────────────
+
+    st.markdown("---")
+
     # Specialized analysis data
     spec_analysis = getattr(result, 'specialized_analysis', {}) or {}
     
@@ -1329,6 +1552,10 @@ def main():
     
     if st.session_state.get("ui_page", "🔎 Research") == "📚 Knowledge Base":
         display_knowledge_base_page()
+        return
+
+    if st.session_state.get("ui_page", "🔎 Research") == "📊 Drift Monitor":
+        display_drift_monitor_page()
         return
     
     # Header
