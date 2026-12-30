@@ -1,10 +1,8 @@
 name: Automated Quality Gate
 
+# Run by hand from the Actions tab: it needs API keys in the repository secrets.
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   evaluation-gate:

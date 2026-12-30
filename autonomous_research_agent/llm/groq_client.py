@@ -36,7 +36,7 @@ class GroqClient:
     BASE_DELAY = 1.0
     MAX_DELAY = 60.0
     
-    def __init__(self, api_key: Optional[str] = None, model: str = "llama-3.1-8b-instant"):
+    def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None):
         """Initialize Groq client.
         
         Args:
@@ -47,7 +47,7 @@ class GroqClient:
         # Load additional env file if it exists
         load_dotenv(".env.groq")
         
-        self.model = model
+        self.model = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
         self.api_keys = []
         
         # Priority: 1. Passed arg, 2. GROQ_API_KEYS list, 3. GROQ_API_KEY single
@@ -82,6 +82,17 @@ class GroqClient:
             return True
         return False
         
+    def _model_options(self, max_tokens: int, kwargs: Dict) -> tuple:
+        """Adjust a request for reasoning models.
+
+        gpt-oss models count their reasoning against max_tokens, so a small
+        limit can come back empty. Keep reasoning low and leave room for it.
+        """
+        if self.model.startswith("openai/gpt-oss"):
+            kwargs = {"reasoning_effort": "low", **kwargs}
+            max_tokens += 1024
+        return max_tokens, kwargs
+
     def _extract_retry_after(self, error_message: str) -> Optional[float]:
         """Extract wait time from error message if available."""
         match = re.search(r"try again in (\d+(\.\d+)?)s", error_message)
@@ -122,6 +133,8 @@ class GroqClient:
             Exception: If API call fails.
         """
         last_error = None
+
+        max_tokens, kwargs = self._model_options(max_tokens, kwargs)
         
         # Allow more retries if we have multiple keys
         max_attempts = self.MAX_RETRIES + len(self.api_keys)
@@ -138,7 +151,7 @@ class GroqClient:
                     **kwargs
                 )
                 
-                completion = response.choices[0].message.content
+                completion = response.choices[0].message.content or ""
                 
                 # Log usage metrics
                 if hasattr(response, 'usage'):
@@ -204,6 +217,8 @@ class GroqClient:
             Exception: If API call fails.
         """
         last_error = None
+
+        max_tokens, kwargs = self._model_options(max_tokens, kwargs)
         max_attempts = self.MAX_RETRIES + len(self.api_keys)
         
         for attempt in range(max_attempts):

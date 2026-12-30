@@ -1210,6 +1210,8 @@ class DeepResearchOrchestrator:
         )
         self.agent_results.append(quality_result)
         
+        main_topic = query_result.data.get('main_topic', query)
+
         # Stage 8: Fact-Checking
         logger.info("Stage 8: Fact-Checking")
         factcheck_result = await self.factcheck_agent.fact_check(
@@ -1248,7 +1250,6 @@ class DeepResearchOrchestrator:
         pipeline_time = (datetime.now() - pipeline_start).total_seconds()
         
         # Filter sources to only show relevant ones
-        main_topic = query_result.data.get('main_topic', query)
         all_sources = analysis_result.data.get('source_summaries', [])
         relevant_sources = self._filter_relevant_sources(all_sources, main_topic)
         

@@ -25,7 +25,7 @@ class AgentState(TypedDict):
 
 # --- LLM Setup ---
 llm = ChatGroq(
-    model=os.getenv("GROQ_MODEL", "llama-3.1-70b-versatile"), 
+    model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), 
     temperature=0.1
 )
 model_with_tools = llm.bind_tools(tools)

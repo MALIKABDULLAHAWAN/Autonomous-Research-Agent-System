@@ -212,3 +212,7 @@ htmlcov/
 
 # Documentation
 docs/_build/
+
+# Runtime files
+checkpoint_db.sqlite*
+research_history/

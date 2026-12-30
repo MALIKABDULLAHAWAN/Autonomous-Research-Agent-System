@@ -1,5 +1,6 @@
 """Main research agent class that orchestrates all components."""
 
+import os
 from typing import Optional, Dict, Any
 import structlog
 from ..models.data_models import (
@@ -15,7 +16,9 @@ from .deep_research_system import DeepResearchOrchestrator
 from datetime import datetime
 from ..agent.base_agent import AgentResult # Need this for conversion
 
-# Import the new industrial LangGraph app
+from guardrails_config import check_input_security
+
+# Optional LangGraph engine
 try:
     from secured_graph import secured_app
 except ImportError:
@@ -65,9 +68,12 @@ class ResearchAgent:
         
         # Use deep research by default
         self.use_deep_research = True
-        self.use_industrial_engine = True # NEW: Toggle for LangGraph
+        # The multi-agent pipeline is the default. Set RESEARCH_ENGINE=langgraph
+        # to use the two-agent LangGraph graph in secured_graph.py instead.
+        self.use_industrial_engine = os.getenv("RESEARCH_ENGINE", "").lower() == "langgraph"
         
-        logger.info("Research agent initialized with INDUSTRIAL LangGraph engine")
+        logger.info("Research agent initialized",
+                    engine="langgraph" if self.use_industrial_engine else "multi-agent")
     
     async def research(
         self,
@@ -159,12 +165,29 @@ class ResearchAgent:
                         processing_time_seconds=10,
                         sources_processed=sources_processed,
                         quality_score=0.9,
-                        model_used="llama-3.3-70b-versatile"
+                        model_used=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
                     ),
                     specialized_analysis={}
                 )
 
             logger.info("Starting DEEP research", query=query, scope=scope.value)
+
+            # The LangGraph engine has its own guardrail node; apply the same check here
+            security_check = check_input_security(query)
+            if not security_check.is_safe:
+                return ResearchSummary(
+                    executive_summary=f"SECURITY ALERT: {security_check.reason}",
+                    key_findings=[],
+                    detailed_analysis=f"SECURITY ALERT: {security_check.reason}",
+                    citations=[],
+                    confidence_scores={"overall": 0.0},
+                    generation_metadata=GenerationMetadata(
+                        processing_time_seconds=0,
+                        sources_processed=0,
+                        quality_score=0.0
+                    ),
+                    specialized_analysis={}
+                )
             
             if self.use_deep_research:
                 # Use deep research pipeline (7 agents, 30-50+ docs)
@@ -315,7 +338,8 @@ class ResearchAgent:
             generation_metadata=GenerationMetadata(
                 processing_time_seconds=result.get("total_time", 0),
                 sources_processed=result.get("search_stats", {}).get("unique_documents", len(citations)),
-                quality_score=quality_score
+                quality_score=quality_score,
+                model_used=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
             ),
             specialized_analysis=result.get("specialized_analysis", {})
         )

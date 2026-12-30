@@ -1,5 +1,6 @@
 """Embedding model for text vectorization."""
 
+import hashlib
 import os
 from typing import List, Optional
 import numpy as np
@@ -9,7 +10,7 @@ logger = structlog.get_logger(__name__)
 
 
 class EmbeddingModel:
-    """Handles text embedding generation using simple TF-IDF approach."""
+    """Handles text embedding generation using hashed bag-of-words vectors."""
     
     def __init__(self, model_name: Optional[str] = None):
         """Initialize embedding model.
@@ -20,14 +21,14 @@ class EmbeddingModel:
         self.model_name = model_name or "simple-tfidf"
         self.embedding_dim = 384  # Standard dimension
         
-        # Simple vocabulary for TF-IDF
+        # Kept for compatibility; the hashed vectors do not use them
         self.vocabulary = {}
         self.idf_scores = {}
         
         logger.info("Simple embedding model initialized", model_name=self.model_name)
     
     def embed_text(self, text: str) -> np.ndarray:
-        """Generate embedding for a single text using simple TF-IDF approach.
+        """Generate embedding for a single text using hashed bag-of-words.
         
         Args:
             text: Text to embed.
@@ -48,7 +49,9 @@ class EmbeddingModel:
             
             for word in words:
                 # Simple hash function to map words to embedding dimensions
-                word_hash = hash(word) % self.embedding_dim
+                # md5, not hash(): hash() changes between Python processes, which
+                # would break matching against vectors already saved in ChromaDB
+                word_hash = int(hashlib.md5(word.encode("utf-8")).hexdigest(), 16) % self.embedding_dim
                 embedding[word_hash] += 1.0
             
             # Normalize the embedding
